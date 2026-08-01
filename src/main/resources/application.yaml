@@ -1,0 +1,38 @@
+server:
+  port: 9095
+  servlet:
+    context-path: /transaction-service
+spring:
+  application:
+    name: transaction-service
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/banking_db
+    username: postgres
+    password: postgres
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8080/realms/bank-realm-Anigani
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+  devtools:
+    restart:
+      enabled: false
+
+
+# Feign / Account Service
+account:
+  service:
+    url: http://localhost:9093/account-service/accounts
+
+# If you later add JWT filter in this service, you’ll do it here.
